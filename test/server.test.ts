@@ -188,7 +188,7 @@ it("sends an agent's own message, also to who looks at the session, ten at most"
 	const eve = await person(t, { name: "Eve" }, context);
 	const other = testBrowser(service, "/eve", "Safari · Mac");
 	await mine(eve, (alerts, ctx) => alerts.add(other.device, ctx));
-	const send = "return await tools.local__alerts__tools__send";
+	const send = "return await tools.session__alerts__tools__send";
 	await as(owner, async (ctx) => {
 		const held = await ctx.get(Watching, { workspace: h.session });
 		await until(held.state, ({ kind }) => kind === "live", within("the hold", ctx));
@@ -208,7 +208,7 @@ it("sends an agent's own message, also to who looks at the session, ten at most"
 		/Chrome · Android/,
 	);
 	h.respond([
-		call(`for (let i = 0; i < 10; i++) await tools.local__alerts__tools__send({ text: "Again " + i });`),
+		call(`for (let i = 0; i < 10; i++) await tools.session__alerts__tools__send({ text: "Again " + i });`),
 		say("Done."),
 	]);
 	await h.ask("More.", context);
