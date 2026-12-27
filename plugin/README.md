@@ -44,3 +44,7 @@ messages** switches this off.
 - A push service sees when an alert is sent, its size and this Pi's address (the contact RFC 8292 asks for), never its
   text. A lock screen does show the text: an answer's first line is whatever the agent wrote.
 - A browser signed out of Pi gets no more alerts.
+
+## Origin
+
+Copy of `alerts/` from https://github.com/jan-bures/pi-roam-plugins (MIT, see `LICENSE`), with local changes.
