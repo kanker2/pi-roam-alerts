@@ -23,7 +23,7 @@ import { messages } from "./messages.ts";
 import { alertsPlugin } from "./plugin.ts";
 
 /** The shortest work whose end is worth an alert: for less, a person stays and watches. */
-export const FINISHED_AFTER_MS = 30_000;
+export const FINISHED_AFTER_MS = 10_000;
 
 /** The kinds of alerts, each with its own switch. */
 export const ALERT_KINDS = ["needsYou", "failed", "finished"] as const;

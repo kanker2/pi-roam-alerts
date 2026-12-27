@@ -32,6 +32,7 @@ self.addEventListener("push", (event) => {
 		tag: alert.tag || "pi",
 		renotify: true,
 		icon: "/icons/icon-192.png",
+		badge: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgAQAAAADK40qVAAAAAnRSTlMAAHaTzTgAAAAkSURBVDjLY/gPAwxAMMohhQMnRzkkcRD8UQ4pHAYGhlEOiRwAg0rNT9SYeZ4AAAAASUVORK5CYII=",
 		data: { path: alert.path },
 	}));
 });
