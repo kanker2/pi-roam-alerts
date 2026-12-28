@@ -77,7 +77,7 @@ it("alerts once when an agent asks, and not again when it ends its turn or the w
 	// The words themselves come from the worker that made the call: here the test's, while the server forks its own to
 	// place the card. `browser.test.ts` has them from one real worker.
 	assert.match(alert!.body!, /^Has a question/);
-	assert.equal(alert!.path, `/at/w/${h.session}`);
+	assert.equal(alert!.path, `/at/w/${h.session}?app=pi.coding.app`);
 	assert.notEqual(alert!.title, "Pi", "the session's name");
 	const { headers } = service.got[0]!;
 	assert.equal(headers["content-encoding"], "aes128gcm");
@@ -199,7 +199,7 @@ it("sends an agent's own message, also to who looks at the session, ten at most"
 	const [alert] = phone.alerts();
 	assert.equal(alert!.title, "Build");
 	assert.equal(alert!.body, "It is green.");
-	assert.equal(alert!.path, `/at/w/${h.session}`);
+	assert.equal(alert!.path, `/at/w/${h.session}?app=pi.coding.app`);
 	assert.match(
 		h
 			.results()

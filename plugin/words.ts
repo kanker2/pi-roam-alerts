@@ -11,7 +11,7 @@ export function alertFor(event: SessionEvent, session: string, name: string, cho
 	return {
 		title: hidden || name === "" ? "Pi" : name,
 		body: hidden || event.text === undefined ? what : `${what}: ${event.text}`,
-		path: `/at/w/${encodeURIComponent(session)}`,
+		path: `/at/w/${encodeURIComponent(session)}?app=pi.coding.app`,
 		tag: session,
 	};
 }
@@ -28,7 +28,7 @@ export function messageFor(
 	return {
 		title: hidden ? "Pi" : (title ?? (name === "" ? "Pi" : name)),
 		body: hidden ? "A message from an agent" : text,
-		path: `/at/w/${encodeURIComponent(session)}`,
+		path: `/at/w/${encodeURIComponent(session)}?app=pi.coding.app`,
 		tag: `${session}/${id}`,
 	};
 }

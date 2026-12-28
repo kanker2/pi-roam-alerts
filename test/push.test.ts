@@ -163,7 +163,7 @@ describe("the service worker", () => {
 	}
 	const tap = (path: unknown) => ({ notification: { close() {}, data: { path } } });
 	it("shows what came, also when it can't be read", async () => {
-		const payload = { title: "Fix login", body: "Finished", path: "/at/w/s", tag: "s" };
+		const payload = { title: "Fix login", body: "Finished", path: "/at/w/s?app=pi.coding.app", tag: "s" };
 		const [shown] = await started([])("push", { data: { json: () => payload } });
 		const { title, body, tag, data } = JSON.parse(shown!);
 		assert.deepEqual({ title, body, tag, path: data.path }, payload);
@@ -171,12 +171,12 @@ describe("the service worker", () => {
 	});
 	it("opens the session in a page that answers, the focused one first, else in a new one", async () => {
 		assert.deepEqual(
-			await started([{ answers: true }, { answers: true, focused: true }])("notificationclick", tap("/at/w/s")),
-			["ask 1 /at/w/s", "focus 1"],
+			await started([{ answers: true }, { answers: true, focused: true }])("notificationclick", tap("/at/w/s?app=pi.coding.app")),
+			["ask 1 /at/w/s?app=pi.coding.app", "focus 1"],
 		);
-		assert.deepEqual(await started([{ answers: false }])("notificationclick", tap("/at/w/s")), [
-			"ask 0 /at/w/s",
-			"open /at/w/s",
+		assert.deepEqual(await started([{ answers: false }])("notificationclick", tap("/at/w/s?app=pi.coding.app")), [
+			"ask 0 /at/w/s?app=pi.coding.app",
+			"open /at/w/s?app=pi.coding.app",
 		]);
 		assert.deepEqual(await started([])("notificationclick", tap("//evil.example/x")), ["open /"]);
 		assert.deepEqual(await started([])("notificationclick", tap("https://evil.example/x")), ["open /"]);
